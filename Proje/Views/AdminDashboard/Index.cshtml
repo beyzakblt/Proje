@@ -1,0 +1,77 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+    var recentOrders = ViewBag.RecentOrders as List<Proje.Models.Order>;
+}
+
+<h2 class="mb-4">📊 Admin Dashboard</h2>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card text-bg-primary shadow-sm">
+            <div class="card-body">
+                <h6>Total Orders</h6>
+                <h2>@ViewBag.TotalOrders</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card text-bg-success shadow-sm">
+            <div class="card-body">
+                <h6>Total Revenue</h6>
+                <h2>@ViewBag.TotalRevenue ₺</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card text-bg-warning shadow-sm">
+            <div class="card-body">
+                <h6>Today Orders</h6>
+                <h2>@ViewBag.TodayOrders</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-dark text-white">
+        Recent Orders
+    </div>
+    <table class="table mb-0">
+        <thead class="table-light">
+            <tr>
+                <th>#</th>
+                <th>User</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var o in recentOrders!)
+            {
+                <tr>
+                    <td>@o.Id</td>
+                    <td>@o.CustomerId</td>
+                    <td>@o.TotalPrice ₺</td>
+                    <td>
+                        <span class="badge
+                                @(o.Status == "Pending" ? "bg-warning" :
+                                                            o.Status == "Approved" ? "bg-info" :
+                                                            o.Status == "Shipped" ? "bg-success" :
+                                                            "bg-danger")">
+                            @o.Status
+                        </span>
+                    </td>
+                    <td>
+                        <a asp-controller="AdminOrders" asp-action="Details" asp-route-id="@o.Id"
+                           class="btn btn-sm btn-outline-primary">
+                            View
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

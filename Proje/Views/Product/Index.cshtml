@@ -1,0 +1,25 @@
+﻿@model List<Proje.Models.Product>
+
+<h2 class="mb-3">Ürünler</h2>
+
+<div class="row">
+    @foreach (var p in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">@p.Name</h5>
+                    <p class="card-text">@p.Description</p>
+                    <p class="fw-bold">@p.Price ₺</p>
+
+                    <form asp-action="AddToCart" method="post">
+                        <input type="hidden" name="productId" value="@p.Id" />
+                        <button type="submit" class="btn btn-success w-100">
+                            Sepete Ekle
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    }
+</div>

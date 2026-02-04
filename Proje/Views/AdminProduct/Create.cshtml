@@ -1,0 +1,78 @@
+﻿@model Proje.Models.Product
+@{
+    ViewData["Title"] = "Add Product";
+}
+
+<h2 class="mb-4">Add Product</h2>
+
+<form asp-action="Create" method="post" class="card p-4 shadow-sm mx-auto" style="max-width:640px;">
+
+    <div class="mb-3">
+        <label class="form-label">Product Name</label>
+        <input asp-for="Name" id="nameInput" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Slug</label>
+        <input asp-for="Slug" id="slugInput" class="form-control" readonly />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Price</label>
+            <input asp-for="Price" type="number" step="0.01" class="form-control" required />
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Stock</label>
+            <input asp-for="Stock" type="number" class="form-control" required />
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">SKU</label>
+        <input asp-for="Sku" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Category</label>
+        <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="form-select" required></select>
+    </div>
+
+    <div class="d-flex justify-content-between mt-4">
+        <a asp-action="Index" class="btn btn-outline-secondary px-4">← Back</a>
+        <button type="submit" class="btn btn-success px-4">Save</button>
+    </div>
+</form>
+
+<script>
+    function generateSlug(text) {
+        return text
+            .toLowerCase()
+            .trim()
+            .replace(/ğ/g, "g")
+            .replace(/ü/g, "u")
+            .replace(/ş/g, "s")
+            .replace(/ı/g, "i")
+            .replace(/ö/g, "o")
+            .replace(/ç/g, "c")
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-+|-+$/g, "");
+    }
+
+    bindSlug("nameInput", "slugInput");
+
+    function bindSlug(nameInputId, slugInputId) {
+        const nameInput = document.getElementById(nameInputId);
+        const slugInput = document.getElementById(slugInputId);
+
+        nameInput.addEventListener("input", function () {
+            slugInput.value = generateSlug(this.value);
+        });
+    }
+</script>

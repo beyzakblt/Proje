@@ -1,0 +1,38 @@
+﻿@model List<Proje.Models.ViewModels.CartItemVM>
+
+<h2>Sepetim</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Sepetiniz boş.</div>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Ürün</th>
+                <th>Fiyat</th>
+                <th>Adet</th>
+                <th>Toplam</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.ProductName</td>
+                    <td>@item.UnitPrice ₺</td>
+                    <td>@item.Quantity</td>
+                    <td>@item.TotalPrice ₺</td>
+                    <td>
+                        <a asp-action="Remove" asp-route-id="@item.CartItemId" class="btn btn-danger btn-sm">Sil</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <a asp-controller="Checkout" asp-action="Index" class="btn btn-success">Siparişi Tamamla</a>
+}
